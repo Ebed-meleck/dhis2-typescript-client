@@ -1,0 +1,101 @@
+{
+  "name": "dhis2-typescript-client",
+  "version": "0.1.0",
+  "description": "Unofficial, typed TypeScript client for the DHIS2 Web API. Works in Node.js and browsers, with no runtime dependency.",
+  "keywords": [
+    "dhis2",
+    "dhis2-api",
+    "typescript",
+    "api-client",
+    "health",
+    "openapi",
+    "tracker"
+  ],
+  "homepage": "https://github.com/Ebed-meleck/dhis2-typescript-client#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ebed-meleck/dhis2-typescript-client.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Ebed-meleck/dhis2-typescript-client/issues"
+  },
+  "license": "BSD-3-Clause",
+  "author": "Ebed Meleck Makoso (https://github.com/Ebed-meleck)",
+  "type": "module",
+  "packageManager": "pnpm@11.9.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "docs/*.md",
+    "CHANGELOG.md"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "typesVersions": {
+    "*": {
+      "node": [
+        "dist/node/index.d.ts"
+      ]
+    }
+  },
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./node": {
+      "import": {
+        "types": "./dist/node/index.d.ts",
+        "default": "./dist/node/index.js"
+      },
+      "require": {
+        "types": "./dist/node/index.d.cts",
+        "default": "./dist/node/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "dhis2-ts-client": "./dist/cli.cjs"
+  },
+  "scripts": {
+    "build": "tsup",
+    "clean": "rimraf dist coverage",
+    "dev": "tsup --watch",
+    "docs": "typedoc",
+    "lint": "eslint .",
+    "test": "vitest run --exclude \"tests/integration/**\"",
+    "test:integration": "vitest run tests/integration",
+    "test:types": "tsd",
+    "typecheck": "tsc --noEmit",
+    "test:coverage": "vitest run --coverage --exclude \"tests/integration/**\"",
+    "check": "pnpm typecheck && pnpm lint && pnpm test:coverage && pnpm build && pnpm test:types && pnpm check:package",
+    "check:package": "publint --strict && attw --pack .",
+    "prepack": "pnpm build"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.6",
+    "@eslint/js": "^9.39.5",
+    "@types/node": "^22.20.8",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^9.39.5",
+    "publint": "^0.3.25",
+    "rimraf": "^6.1.6",
+    "tsd": "^0.32.0",
+    "tsup": "^8.5.1",
+    "typedoc": "^0.28.20",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.1.2"
+  }
+}
